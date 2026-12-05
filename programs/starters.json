@@ -1,0 +1,39 @@
+{
+  "blue": [
+    "# Grab the nearby coin, then slip above the wall.",
+    "robot.move_forward()",
+    "robot.collect.coin()",
+    "for step in range(9):",
+    "    robot.move_forward()",
+    "robot.move_up()",
+    "for step in range(5):",
+    "    robot.move_forward()"
+  ],
+  "purple": [
+    "# Leave the coins and sprint down the open lane.",
+    "for step in range(4):",
+    "    robot.move_down()",
+    "for step in range(15):",
+    "    robot.move_forward()"
+  ],
+  "orange": [
+    "# Drop to the bottom lane and pick up a coin.",
+    "for step in range(4):",
+    "    robot.move_down()",
+    "for step in range(3):",
+    "    robot.move_forward()",
+    "robot.collect.coin()",
+    "for step in range(12):",
+    "    robot.move_forward()"
+  ],
+  "green": [
+    "# Step down, collect a coin, and head for the finish.",
+    "for step in range(2):",
+    "    robot.move_down()",
+    "for step in range(2):",
+    "    robot.move_forward()",
+    "robot.collect.coin()",
+    "for step in range(13):",
+    "    robot.move_forward()"
+  ]
+}

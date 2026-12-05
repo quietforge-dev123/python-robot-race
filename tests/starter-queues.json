@@ -1,0 +1,6 @@
+{
+  "blue": ["forward", "collect", "forward", "forward", "forward", "forward", "forward", "forward", "forward", "forward", "forward", "up", "forward", "forward", "forward", "forward", "forward"],
+  "purple": ["down", "down", "down", "down", "forward", "forward", "forward", "forward", "forward", "forward", "forward", "forward", "forward", "forward", "forward", "forward", "forward", "forward", "forward"],
+  "orange": ["down", "down", "down", "down", "forward", "forward", "forward", "collect", "forward", "forward", "forward", "forward", "forward", "forward", "forward", "forward", "forward", "forward", "forward", "forward"],
+  "green": ["down", "down", "forward", "forward", "collect", "forward", "forward", "forward", "forward", "forward", "forward", "forward", "forward", "forward", "forward", "forward", "forward", "forward"]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "python-robot-race",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "python3 server.py",
+    "test": "node --test tests/rules.test.js tests/lessons.test.js && PYTHONDONTWRITEBYTECODE=1 python3 tests/test_harness.py"
+  }
+}

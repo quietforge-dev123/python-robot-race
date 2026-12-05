@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Python Robot Race</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#editor">Skip to the Python editor</a>
+    <header class="topbar">
+      <div class="brand">
+        <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+          <rect x="6" y="10" width="52" height="44" rx="12" fill="#1e6b4a" />
+          <rect x="12" y="16" width="28" height="20" rx="8" fill="#3c9cf0" />
+          <rect x="16" y="20" width="20" height="12" rx="6" fill="#f7fbff" />
+          <circle cx="22" cy="26" r="2.4" fill="#243044" />
+          <circle cx="30" cy="26" r="2.4" fill="#243044" />
+          <rect x="18" y="38" width="16" height="10" rx="4" fill="#3c9cf0" />
+          <rect x="44" y="18" width="8" height="8" fill="#f4f7fb" />
+          <rect x="52" y="18" width="8" height="8" fill="#243044" />
+          <rect x="44" y="26" width="8" height="8" fill="#243044" />
+          <rect x="52" y="26" width="8" height="8" fill="#f4f7fb" />
+          <rect x="47" y="14" width="2.4" height="8" fill="#e8c547" />
+        </svg>
+        <h1>PYTHON <span>ROBOT RACE</span></h1>
+      </div>
+      <div class="mode-tabs" role="tablist" aria-label="Python Robot Race sections">
+        <button id="mode-race" type="button" role="tab" aria-selected="true" aria-controls="race-view">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" /></svg>
+          Race
+        </button>
+        <button id="mode-lessons" type="button" role="tab" aria-selected="false" aria-controls="lessons-view">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h9a3 3 0 0 1 3 3v11H8a3 3 0 0 0-3 3z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 5v14" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          Lessons
+        </button>
+      </div>
+      <div class="header-side">
+        <p id="saved-note" hidden>Your race code is saved</p>
+        <div class="timer-block">
+        <div class="clock">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <circle cx="24" cy="24" r="18" fill="none" stroke="currentColor" stroke-width="3.5" />
+            <path d="M24 14v11l7 4" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" />
+          </svg>
+          <p id="clock" aria-live="polite">01:00</p>
+        </div>
+        <div class="time-left">
+          <span>TIME LEFT</span>
+          <div class="bar" aria-hidden="true"><div id="time-bar"></div></div>
+        </div>
+        <p id="status" class="status">Loading…</p>
+        </div>
+      </div>
+    </header>
+
+    <div id="race-view" role="tabpanel" aria-labelledby="mode-race">
+    <main class="layout">
+      <section class="column editor-column">
+        <section class="editor-card">
+          <div class="editor-heading">
+            <h2>
+              <span class="code-mark" aria-hidden="true">&lt;/&gt;</span>
+              YOUR PYTHON
+            </h2>
+            <div class="tabs" id="tabs" role="tablist" aria-label="Robot programs"></div>
+          </div>
+          <p class="hint">Write one command per line. Commands run from top to bottom.</p>
+          <div class="editor-shell">
+            <div class="gutter" id="gutter" aria-hidden="true"></div>
+            <label class="sr-only" for="editor">Python program for the selected robot</label>
+            <textarea id="editor" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off"></textarea>
+          </div>
+          <pre id="error" class="error" role="alert" hidden></pre>
+          <section class="output-card" aria-labelledby="output-title">
+            <h2 id="output-title">Output · <span id="output-player">Blue</span></h2>
+            <pre id="output" class="is-empty" tabindex="0">Nothing has been printed for this robot.</pre>
+          </section>
+          <div class="button-row">
+            <button id="run" class="run" type="button" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" /></svg>
+              Run race
+            </button>
+            <button id="reset" class="reset" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a7 7 0 1 1-6.3 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M5 4v5h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Reset
+            </button>
+          </div>
+        </section>
+
+        <section class="actions-card" aria-labelledby="actions-title">
+          <h2 id="actions-title">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M4 12h16M4 17h8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+            ACTIONS YOUR ROBOT CAN DO
+          </h2>
+          <ul class="command-list">
+            <li>
+              <span class="cmd-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M5 12h12M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <code>robot.move_forward()</code>
+              <p>Moves one square RIGHT, toward the finish.</p>
+            </li>
+            <li>
+              <span class="cmd-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 19V7M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <code>robot.move_up()</code>
+              <p>Moves one square UP, to the row above.</p>
+            </li>
+            <li>
+              <span class="cmd-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 5v12M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <code>robot.move_down()</code>
+              <p>Moves one square DOWN, to the row below.</p>
+            </li>
+            <li>
+              <span class="cmd-icon coin-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7" fill="#ffd45a" stroke="#e0a020" stroke-width="2"/><path d="M16 5l.7 1.8L18.5 7.5l-1.8.7L16 10l-.7-1.8L13.5 7.5l1.8-.7z" fill="#fff6cc"/></svg>
+              </span>
+              <code>robot.collect.coin()</code>
+              <p>Picks up a coin on the square you occupy.</p>
+            </li>
+          </ul>
+          <p class="action-note">No coin on your square? Nothing is collected.</p>
+          <p class="action-note wall-note">
+            <span class="wall-swatch" aria-hidden="true"></span>
+            A wall blocks a move. Your robot stays in place.
+          </p>
+          <p class="action-note" id="coin-rule"></p>
+        </section>
+      </section>
+
+      <section class="column track-column">
+        <p class="tagline">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5 14.2 8H21l-5.4 4.1 2.1 6.6L12 14.8 6.3 18.7l2.1-6.6L3 8h6.8z"/></svg>
+          Reach the finish before time runs out. Most coins wins!
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5 14.2 8H21l-5.4 4.1 2.1 6.6L12 14.8 6.3 18.7l2.1-6.6L3 8h6.8z"/></svg>
+        </p>
+        <div class="arena" id="arena" role="img" aria-label="Mint race arena with four robots, coins, walls, and a finish line">
+          <svg class="grid" id="grid" aria-hidden="true"></svg>
+          <div class="finish-strip" id="finish-strip"></div>
+          <div class="start-line" id="start-line"></div>
+          <p class="flag start-flag" id="start-flag">START</p>
+          <p class="flag finish-flag" id="finish-flag">FINISH</p>
+          <div id="walls"></div>
+          <div id="coins"></div>
+          <div id="robots"></div>
+        </div>
+        <div class="scores" id="scores" aria-label="Coin counts"></div>
+
+        <section id="results-wrap" class="results-strip" hidden>
+          <h2>Results</h2>
+          <div id="results" class="results-body" aria-live="polite"></div>
+          <p class="qualify">Only finishers qualify</p>
+        </section>
+
+        <section class="learn-card" aria-labelledby="learn-title">
+          <h2 id="learn-title">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h11a3 3 0 0 1 3 3v11H7a3 3 0 0 0-3 3z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 5v14" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            UNDERSTAND YOUR CODE
+          </h2>
+          <div class="learn-intro">
+            <div id="guide-robot" class="guide-robot" aria-hidden="true"></div>
+            <p><strong class="who-word">robot</strong> is the name for the robot you control. It refers to a Python <strong>object</strong>. The game creates that object for you.</p>
+          </div>
+          <p class="example" aria-label="Example command robot.move_up()">
+            <span class="part-who">robot</span><span class="part-dot">.</span><span class="part-what">move_up</span><span class="part-run">()</span>
+          </p>
+          <div class="parts">
+            <article class="part who">
+              <p class="token">robot</p>
+              <p class="role">WHO</p>
+              <p>Your selected robot</p>
+            </article>
+            <article class="part connect">
+              <p class="token">.</p>
+              <p class="role">CONNECT</p>
+              <p>Access its action</p>
+            </article>
+            <article class="part what">
+              <p class="token">move_up</p>
+              <p class="role">WHAT</p>
+              <p>The action to perform</p>
+            </article>
+            <article class="part run">
+              <p class="token">()</p>
+              <p class="role">RUN</p>
+              <p>Call the action</p>
+            </article>
+          </div>
+          <p class="method-line">A function attached to an object is called a <strong>method</strong>.</p>
+        </section>
+
+        <div class="info-grid">
+          <section class="info-card" aria-labelledby="play-title">
+            <h2 id="play-title">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 9h8M8 13h8M8 17h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              HOW TO PLAY
+            </h2>
+            <ul>
+              <li>Choose a robot. Write commands.</li>
+              <li>Run the race, then reset and improve.</li>
+            </ul>
+          </section>
+          <section class="info-card" aria-labelledby="win-title">
+            <h2 id="win-title">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 6H5a4 4 0 0 0 4 5M16 6h3a4 4 0 0 1-4 5M12 13v3M9 20h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              HOW TO WIN
+            </h2>
+            <ul>
+              <li>Finish before time runs out.</li>
+              <li>Most coins among finishers wins.</li>
+              <li>Equal coins? Earlier finish wins.</li>
+              <li>Miss the deadline? You lose.</li>
+            </ul>
+          </section>
+        </div>
+
+        <section class="think-card" aria-labelledby="think-title">
+          <h2 id="think-title">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 14a5 5 0 1 1 8 0c-.8.8-1.5 1.4-1.5 2.5H9.5C9.5 15.4 8.8 14.8 8 14z" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            THINK BEFORE YOU RUN
+          </h2>
+          <ul>
+            <li>Which coin will you aim for first?</li>
+            <li>What commands will get your robot there?</li>
+          </ul>
+        </section>
+      </section>
+    </main>
+    </div>
+    <div id="lessons-view" role="tabpanel" aria-labelledby="mode-lessons" hidden></div>
+    <footer class="site-notice">
+      <strong>Experimental software — use at your own risk.</strong>
+      Provided as-is under the MIT License (see <code>LICENSE</code>).
+      <a href="/DISCLAIMER.md" target="_blank" rel="noopener">Read the full disclaimer</a>.
+    </footer>
+    <script type="module" src="/js/main.js"></script>
+  </body>
+</html>
